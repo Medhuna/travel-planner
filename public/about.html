@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - Travel Planner</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center/cover; /* Unique Background */
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    header {
+      background-color: #1a2533;
+      padding: 0 40px;
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    .logo-box {
+      background-color: orange;
+      color: #fff;
+      font-weight: bold;
+      font-size: 18px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin-right: 10px;
+    }
+    .logo-text {
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    nav a:hover,
+    nav a.active {
+      color: orange;
+    }
+
+    /* Main layout */
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
+      padding: 40px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    section {
+      padding: 20px;
+      border-radius: 8px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+      background-color: rgba(0,0,0,0.3);
+    }
+    section img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    h2, h3 {
+      color: orange;
+      margin-top: 0;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      background-color: #1a2533;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+    }
+
+    @media screen and (max-width: 768px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="logo">
+      <div class="logo-box">TP</div>
+      <div class="logo-text">Travel Planner</div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About Us</a>
+      <a href="plantrip.html">Plan Trip</a>
+      <a href="booking.html">Booking</a>
+      
+    </nav>
+  </header>
+
+  <!-- Content -->
+  <main>
+    <section>
+      <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1" alt="About Us">
+      <h2>About Us</h2>
+      <p>Travel Planner is your trusted companion for seamless and stress-free travel experiences. We help you plan, book, and enjoy unforgettable journeys with ease.</p>
+    </section>
+
+    <section>
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="Our Mission">
+      <h3>Our Mission</h3>
+      <p>Our goal is to help millions of travelers explore the world confidently. We provide tailored trip planning, smart bookings, and valuable travel insights.</p>
+    </section>
+
+    <section>
+      <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98" alt="Our Story">
+      <h3>Our Story</h3>
+      <p>Founded by passionate travelers, Travel Planner started with a simple idea: to make traveling stress-free. Over the years, we've expanded to offer AI-powered place recognition, seamless bookings, and expert travel advice.</p>
+    </section>
+
+    <section>
+      <img src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef" alt="Travel Guidelines">
+      <h3>Guidelines for Travelers</h3>
+      <ul>
+        <li>Plan your trips well in advance to get the best deals.</li>
+        <li>Check travel restrictions and requirements before booking.</li>
+        <li>Always carry necessary documents like passports and visas.</li>
+        <li>Respect local cultures and follow safety protocols.</li>
+        <li>Use our platform to compare prices and book hassle-free.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Travel Planner | Designed with ❤️ for travelers worldwide.</p>
+  </footer>
+
+</body>
+</html>

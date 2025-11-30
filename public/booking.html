@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .booking-container {
+      width: 60%;
+      margin: 120px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .total-box {
+      background: #fff4dd;
+      padding: 15px;
+      border-left: 6px solid orange;
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    button {
+      background: orange;
+      color: white;
+      font-size: 18px;
+      margin-top: 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+    }
+
+    button:hover {
+      background: darkorange;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ✅ NAVBAR (same as other pages) -->
+<header>
+  <nav class="navbar">
+    <div class="logo">
+      <span class="logo-icon">TP</span>
+      <span class="logo-text">Travel Planner</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="plantrip.html">Plan Trip</a></li>
+      <li><a href="booking.html" class="active">Booking</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- MAIN BOOKING CARD -->
+<div class="booking-container">
+  <h2 style="color: orange;">Book Your Trip</h2>
+
+  <label>Select City</label>
+  <select id="city" onchange="updatePrice()">
+    <option value="">-- Select a City --</option>
+    <option value="Paris">Paris</option>
+    <option value="Tokyo">Tokyo</option>
+    <option value="New York">New York</option>
+  </select>
+
+  <label>Select Hotel</label>
+  <select id="hotel" onchange="updatePrice()">
+    <option value="">-- Select a Hotel --</option>
+  </select>
+
+  <label>Select Transport</label>
+  <select id="transport" onchange="updatePrice()">
+    <option value="">-- Select Transport --</option>
+  </select>
+
+  <div class="total-box" id="totalPrice">Total Price: 0 INR</div>
+
+  <button onclick="confirmBooking()">Confirm Booking</button>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  © 2025 Travel Planner | Designed with ❤️ for travelers worldwide.
+</footer>
+
+<script>
+const hotelPrices = {
+  Paris: [
+    { name: "Paris Central Inn", price: 3900 },
+    { name: "Paris Luxury Stay", price: 7000 }
+  ],
+  Tokyo: [
+    { name: "Tokyo Capsule Hotel", price: 2500 },
+    { name: "Tokyo Grand Palace", price: 6800 }
+  ],
+  "New York": [
+    { name: "NY Comfort Suites", price: 4200 },
+    { name: "NY Premium Hotel", price: 9000 }
+  ]
+};
+
+const transportPrices = {
+  Paris: [
+    { name: "Metro Pass", price: 1200 },
+    { name: "Taxi", price: 3000 }
+  ],
+  Tokyo: [
+    { name: "Japan Rail Pass", price: 1500 },
+    { name: "Taxi", price: 2800 }
+  ],
+  "New York": [
+    { name: "Subway Pass", price: 1300 },
+    { name: "Taxi", price: 3500 }
+  ]
+};
+
+function updatePrice() {
+  const city = document.getElementById("city").value;
+  const hotelSelect = document.getElementById("hotel");
+  const transportSelect = document.getElementById("transport");
+
+  hotelSelect.innerHTML = "<option value=''>-- Select a Hotel --</option>";
+  transportSelect.innerHTML = "<option value=''>-- Select Transport --</option>";
+
+  if (city) {
+    hotelPrices[city].forEach(h => {
+      hotelSelect.innerHTML += `<option value="${h.price}">${h.name} - INR ${h.price}</option>`
+    });
+
+    transportPrices[city].forEach(t => {
+      transportSelect.innerHTML += `<option value="${t.price}">${t.name} - INR ${t.price}</option>`
+    });
+  }
+
+  updateTotal();
+}
+
+function updateTotal() {
+  const hotel = Number(document.getElementById("hotel").value) || 0;
+  const transport = Number(document.getElementById("transport").value) || 0;
+
+  const total = hotel + transport;
+  document.getElementById("totalPrice").textContent = `Total Price: ${total} INR`;
+}
+
+function confirmBooking() {
+  alert("Booking Confirmed! 🎉");
+}
+</script>
+
+</body>
+</html>
